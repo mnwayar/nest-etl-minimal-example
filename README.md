@@ -1,6 +1,14 @@
 # Minimalista HubSpot ETL
 
-NestJS 10 project built to run a lightweight ETL between HubSpot and a PostgreSQL database using TypeORM and documented with Swagger.
+Lightweight ETL example built with **NestJS 10**, **TypeORM**, and **PostgreSQL**, integrating with **HubSpot CRM** and documented with Swagger.
+
+This project focuses on a minimal and easy-to-follow implementation suitable for demos or proof-of-concept scenarios, while still covering:
+
+- Incremental synchronization via `/search` using `lastmodifieddate`
+- Contacts, companies, deals and associations
+- Simple API to trigger the ETL manually
+- Read-only endpoints to inspect synced data
+- Auto-generated API docs with Swagger
 
 ## Stack
 
