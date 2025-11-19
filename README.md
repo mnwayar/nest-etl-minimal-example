@@ -1,25 +1,25 @@
 # Minimalista HubSpot ETL
 
-Proyecto NestJS 10 diseñado para ejecutar un ETL muy sencillo entre HubSpot y una base de datos PostgreSQL utilizando TypeORM y documentado con Swagger.
+NestJS 10 project built to run a lightweight ETL between HubSpot and a PostgreSQL database using TypeORM and documented with Swagger.
 
 ## Stack
 
 - Node.js 20
 - NestJS 10 + @nestjs/swagger
 - TypeORM + PostgreSQL (driver `pg`)
-- Axios para integrarse con la API de HubSpot
+- Axios to talk with the HubSpot API
 
-## Arquitectura de carpetas
+## Folder structure
 
 ```
 nest-etl-minimal-example/
 ├─ src/
-│  ├─ api/                # Controladores que exponen endpoints de lectura
-│  ├─ crm/                # Entidades ORM y módulo CRM
-│  ├─ config/             # Configuración de aplicación y base de datos
-│  ├─ etl/                # Módulo/servicio/controlador del ETL
-│  ├─ hubspot/            # Integración con la API de HubSpot
-│  └─ main.ts             # Punto de arranque de Nest
+│  ├─ api/                # Controllers exposing read-only endpoints
+│  ├─ crm/                # ORM entities and CRM module
+│  ├─ config/             # App and database configuration
+│  ├─ etl/                # ETL module/service/controller
+│  ├─ hubspot/            # HubSpot API integration
+│  └─ main.ts             # Nest bootstrap file
 ├─ package.json
 ├─ tsconfig*.json
 ├─ nest-cli.json
@@ -28,54 +28,54 @@ nest-etl-minimal-example/
 └─ .env.example
 ```
 
-## Variables de entorno
+## Environment variables
 
-Basado en `.env.example`:
+Based on `.env.example`:
 
-| Variable                    | Descripción                                    |
-| --------------------------- | ---------------------------------------------- |
-| `PORT`                      | Puerto HTTP de la API Nest (por defecto 3000). |
-| `DATABASE_HOST`             | Host del PostgreSQL.                           |
-| `DATABASE_PORT`             | Puerto del PostgreSQL.                         |
-| `DATABASE_USER`             | Usuario de la base de datos.                   |
-| `DATABASE_PASSWORD`         | Contraseña de la base.                         |
-| `DATABASE_NAME`             | Nombre de la base.                             |
-| `HUBSPOT_PRIVATE_APP_TOKEN` | Token privado de HubSpot para consumir la API. |
+| Variable                    | Description                                            |
+| --------------------------- | ------------------------------------------------------ |
+| `PORT`                      | Nest API HTTP port (defaults to 3000).                 |
+| `DATABASE_HOST`             | PostgreSQL host.                                       |
+| `DATABASE_PORT`             | PostgreSQL port.                                       |
+| `DATABASE_USER`             | Database username.                                     |
+| `DATABASE_PASSWORD`         | Database password.                                     |
+| `DATABASE_NAME`             | Database name.                                         |
+| `HUBSPOT_PRIVATE_APP_TOKEN` | HubSpot private app token used to call the API.        |
 
-## Ejecución local
+## Local development
 
 ```
 cd nest-etl-minimal-example
 npm install
-cp .env.example .env # ajustá los valores necesarios
+cp .env.example .env # adjust the values you need
 npm run start:dev
 ```
 
-La aplicación expone Swagger en `http://localhost:PORT/docs`.
+The app serves Swagger at `http://localhost:PORT/docs`.
 
 ## Docker / Docker Compose
 
 ```
 cd nest-etl-minimal-example
-cp .env.example .env # completá las credenciales
+cp .env.example .env # fill in the credentials
 docker-compose up --build
 ```
 
-Esto levantará el servicio `api` y una base de datos PostgreSQL (`db`).
+This spins up the `api` service plus a PostgreSQL database (`db`).
 
-## Disparar el ETL
+## Run the ETL
 
-Todos los endpoints son `POST` y viven bajo `/etl/hubspot`:
+All endpoints are `POST` and live under `/etl/hubspot`:
 
-- `/etl/hubspot/run-all`: ejecuta contactos, compañías, deals **y asociaciones** en cadena aprovechando el incremental por `lastmodifieddate`.
-- `/etl/hubspot/contacts`: sincroniza solo contactos (vía `/search` con filtro `lastmodifieddate`).
-- `/etl/hubspot/companies`: sincroniza solo compañías.
-- `/etl/hubspot/deals`: sincroniza solo deals.
-- `/etl/hubspot/associations`: sincroniza únicamente las asociaciones contacto → compañías/deals consultando la API v4.
+- `/etl/hubspot/run-all`: runs contacts, companies, deals **and associations** sequentially, leveraging the incremental sync by `lastmodifieddate`.
+- `/etl/hubspot/contacts`: sync contacts only (via `/search` filtered by `lastmodifieddate`).
+- `/etl/hubspot/companies`: sync companies only.
+- `/etl/hubspot/deals`: sync deals only.
+- `/etl/hubspot/associations`: sync contact → companies/deals associations via the v4 API.
 
-Cada respuesta devuelve estadísticas con registros procesados, insertados y actualizados.
+Each response returns stats with processed, inserted, and updated records.
 
-## Consultar datos (API pública)
+## Public read API
 
 - `GET /contacts`
 - `GET /contacts/:id`
@@ -85,8 +85,8 @@ Cada respuesta devuelve estadísticas con registros procesados, insertados y act
 - `GET /deals`
 - `GET /deals/:id`
 
-Todos los controladores están documentados en Swagger (`/docs`).
+All controllers are documented in Swagger (`/docs`).
 
 ## Swagger
 
-Una vez levantada la app, visitá `http://localhost:PORT/docs` para explorar y probar la API con Swagger UI.
+Once the app is running, head to `http://localhost:PORT/docs` to explore and test the API using Swagger UI.
